@@ -4,13 +4,13 @@ const {readFileSync} = require('node:fs');
 const {resolve} = require('node:path');
 const vm = require('node:vm');
 const source = readFileSync(resolve(__dirname, '../latest-version.js'), 'utf8');
-async function render(pages, lazy = false) {
+async function render(pages, lazy = false, releaseVersion) {
   const label = {textContent:'', available:false, classList:{add() {label.available = true;}}, removeAttribute() {}};
   const requests = [];
   let callback;
   const context = {
     document:{querySelector(selector) {assert.equal(selector, '[data-latest-version]'); return label;}},
-    window: {}, AbortController, setTimeout, clearTimeout,
+    window: {origamiReleaseVersion: Promise.resolve(releaseVersion)}, AbortController, setTimeout, clearTimeout,
     fetch: async (url, options) => {
       requests.push({url, options});
       const data = pages[Math.min(requests.length - 1, pages.length - 1)];
@@ -28,6 +28,28 @@ async function render(pages, lazy = false) {
   return {label, requests, reveal:async () => {callback([{isIntersecting:true}]); await settle();}};
 }
 const tags = (...names) => names.map(name => ({name}));
+test('shows the published version before scrolling and retains it if GitHub fails or lags', async () => {
+  for (const page of [false, new Error('offline'), [], tags('v1.1.1-beta.8'), Array(100).fill({name:'v9.0.0'})]) {
+    const result = await render([page], true, '1.1.1');
+    assert.equal(result.requests.length, 0);
+    assert.equal(result.label.textContent, 'v1.1.1');
+    assert.equal(result.label.available, true);
+    await result.reveal();
+    assert.equal(result.label.textContent, 'v1.1.1');
+  }
+});
+test('a newer tag can advance the label regardless of response order', async () => {
+  const result = await render([tags('v1.1.1')], true, '1.1.1-beta.8');
+  assert.equal(result.label.textContent, 'v1.1.1 Beta 8');
+  await result.reveal();
+  assert.equal(result.label.textContent, 'v1.1.1');
+  let resolveRelease;
+  const slowRelease = new Promise(resolve => {resolveRelease = resolve;});
+  const earlyTag = await render([tags('v1.2.0-beta.1')], false, slowRelease);
+  resolveRelease('1.1.1');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(earlyTag.label.textContent, 'v1.2.0 Beta 1');
+});
 test('sorts numeric semantic versions rather than API order', async () => {
   for (const [names, expected] of [
     [['v1.0.1-beta.1'], 'v1.0.1 Beta 1'],

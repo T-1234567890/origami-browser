@@ -2,7 +2,8 @@
 (() => {
   const buttons = [...document.querySelectorAll('[data-download]')];
   const note = document.querySelector('[data-release-note]');
-  fetch(new URL('release.json', document.currentScript.src), {cache: 'no-store', credentials: 'omit'})
+  // Share the validated version with the label without fetching release.json twice.
+  window.origamiReleaseVersion = fetch(new URL('release.json', document.currentScript.src), {cache: 'no-store', credentials: 'omit'})
     .then(response => {
       if (!response.ok) throw new Error('Release metadata unavailable');
       return response.json();
@@ -29,6 +30,7 @@
         button.removeAttribute('tabindex');
       });
       if (note) note.textContent = `Version ${release.version} · ${release.channel === 'beta' ? 'Beta' : 'Stable'}`;
+      return release.version;
     })
     .catch(() => {
       if (note) note.textContent = 'Download information is temporarily unavailable. Please check the Origami repository on GitHub.';

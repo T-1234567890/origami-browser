@@ -83,6 +83,6 @@ Glyphs are cached at native device resolution on a fixed pixel-aligned grid. Smo
 
 ## Informational version label
 
-`latest-version.js` lazily reads GitHub's public repository tags when the final CTA approaches the viewport. It validates stable and beta Origami tags and compares their numeric semantic versions, including beta numbers and stable precedence at the same core version. A higher-core beta may be the newest informational tag while the download remains Stable. The label is a tag only, not a claim that an asset was released.
+`download.js` loads before `latest-version.js` and shares the validated version from `release.json` through `window.origamiReleaseVersion`. The label displays that version as soon as it is available. As the final CTA approaches the viewport, the site also checks GitHub's public tags. A newer tag can advance the label, including a higher-version beta while the download remains Stable.
 
-Requests use no authentication, omit credentials, and have an eight-second total timeout and ten-page limit. Failures, no valid tags, or incomplete pagination quietly leave the reserved label area empty. No download URL is constructed or changed. The final CTA headline uses the shared serif font; its small version label uses the normal sans-serif.
+The tag lookup omits credentials and has an eight-second total timeout and ten-page limit. If GitHub is unavailable or returns an incomplete list, the published version stays visible. The label stays empty only if neither source provides a valid version. Tags never change the download URL.
