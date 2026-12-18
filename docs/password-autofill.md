@@ -1,6 +1,8 @@
 # Native authentication integration
 
-## Second path: native AppKit field/menu investigation — September 25, 2026
+The [AutoFill tip in the FAQ](../README.md#frequently-asked-questions) covers the standard macOS menu. The experiments below concern Origami’s separate, disabled password picker and app-initiated credential requests.
+
+## Native AppKit field and menu investigation — September 25, 2026
 
 This investigation deliberately did not rerun the failed AuthenticationServices password request. It examined public WebKit/AppKit APIs, AuthenticationServices consumer/provider boundaries, and Origami's input/menu handling.
 

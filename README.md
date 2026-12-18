@@ -31,10 +31,22 @@ Private Ask the Web answers are not saved in local history. Private Browsing is 
 
 ## Status and requirements
 
-Origami is **Beta / pre-release software**. Expect rough edges and changing behavior.
+Find official downloads on [GitHub Releases](https://github.com/T-1234567890/origami-browser/releases). Builds labeled **Beta** are pre-release versions.
 
 - **macOS 15.4 or later** to run.
 - **Xcode 26.5** is the currently verified build toolchain. Newer macOS visual effects use availability checks.
+
+## Frequently asked questions
+
+<details>
+<summary><strong>Does Origami have a built-in password manager?</strong></summary>
+
+No. Origami doesn’t import or store website passwords.
+
+> **Note**<br>
+> To use macOS AutoFill, right-click (or Control-click) a text field, hover over **AutoFill**, then choose **Passwords** and select a saved login. Other options may appear depending on the field and your macOS settings.
+
+</details>
 
 ## Build from source
 
@@ -82,7 +94,7 @@ Forks and redistributed versions should use their own name, icon, and branding. 
 
 Origami is open source, and you are welcome to build the source code for yourself.
 
-Only builds published or explicitly designated as official by the Origami project are official builds. Self-built and third-party redistributed binaries are unofficial, including builds made from unmodified source. Refer to the [canonical repository](https://github.com/T-1234567890/origami-browser) for project announcements; no official distribution channel is specified here before a release exists.
+Only builds published or explicitly designated as official by the Origami project are official builds. Self-built and third-party redistributed binaries are unofficial, including builds made from unmodified source. Refer to the [canonical repository](https://github.com/T-1234567890/origami-browser) for project announcements.
 
 If you redistribute a modified or self-built version:
 

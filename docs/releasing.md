@@ -104,12 +104,9 @@ The temporary vanilla WKWebView A/B harness has been removed. Normal WebAuthn
 remains owned by WebKit. Existing capability/authorization logs are Debug-only;
 Release does not query or log website credentials.
 
-For the next signing-environment comparison, use **v1.1.1-beta.6** (remote tags
-checked on 2026-09-26; highest was v1.1.1-beta.5). Recheck availability before
-tagging. Cloud generates marketing version **1.1.1**, **Beta 6**, and its own
-monotonically increasing build number. Do not edit local development defaults
-or reuse a published tag. Creating/pushing the tag starts the existing release
-workflow and can publish the release; do so only when intentionally ready.
+Use the signed artifact for the version under test. Check remote tags before
+starting a new release. Pushing a release tag starts automated publication.
+Do not reuse a published tag or edit local development defaults.
 
 1. Commit the intended release changes, including new source files and the
    approved passkey entitlement. Resolve any failing required tests first.
@@ -117,7 +114,8 @@ workflow and can publish the release; do so only when intentionally ready.
    Download the resulting signed artifact; do not substitute a local build,
    re-sign it, or modify its bundle.
 3. Quit development copies. Install and launch the downloaded artifact itself.
-   Confirm About shows **1.1.1 Beta 6** and the expected Cloud build number.
+   Confirm About shows the version and stage for the selected tag and the
+   expected Cloud build number.
 4. Verify the installed artifact, substituting its actual path:
 
    ```sh
